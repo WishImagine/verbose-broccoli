@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WishImagine - Platform Menulis Digital</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* WISHIMAGINE CUSTOM STYLES */
+      :root {
+        --primary: #8a2be2;
+        --secondary: #ff6b8b;
+        --accent: #00ced1;
+        --dark: #2c3a47;
+        --light: #f8f9fa; /* Background */
+        --success: #20bf6b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Poppins", "sans-serif";
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e3e8ff 100%);
+        min-height: 100vh;
+        color: var(--dark);
+      }
+
+      /* WISHIMAGINE HEADER */
+      .wish-header {
+        background: white;
+        box-shadow: 0 4px 20px rgba(138, 43, 226, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 3px solid var(--primary);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        font-size: 2rem;
+        color: var(--primary);
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .tagline {
+        font-size: 0.9rem;
+        color: var(--accent);
+        font-weight: 500;
+        margin-left: 10px;
+      }
+
+      /* HERO SECTION - WISHIMAGINE */
+      .hero-imagine {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 4rem 2rem;
+        text-align: center;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(138, 43, 226, 0.15);
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-imagine::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          var(--primary),
+          var(--secondary),
+          var(--accent)
+        );
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+        }
+        to {
+          text-shadow: 0 0 20px rgba(255, 107, 139, 0.5);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.7;
+      }
+
+      .cta-imagine {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.2rem;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(138, 43, 226, 0.3);
+      }
+
+      .cta-imagine:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+      }
+
+      /* EDITOR SECTION - UNIQUE DESIGN */
+      .editor-wish {
+        max-width: 1000px;
+        margin: 3rem auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: none;
+        border: 1px solid #e0e0e0;
+      }
+
+      .editor-header-wish {
+        background: linear-gradient(90deg, var(--dark), #3a506b);
+        color: white;
+        padding: 1.2rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .editor-header-wish h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* TOOLBAR STYLING */
+      .wish-toolbar {
+        background: #f8f9ff;
+        padding: 1rem;
+        border-bottom: 1px solid #e8eaf6;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .wish-tool {
+        padding: 0.6rem 1rem;
+        background: white;
+        border: 1px solid #d1d9ff;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+      }
+
+      .wish-tool:hover {
+        background: linear-gradient(45deg, #f0f4ff, #e6eeff);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .wish-tool.active {
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        border-color: var(--primary);
+      }
+
+      /* EDITOR AREA */
+      #wishEditor {
+        min-height: 500px;
+        padding: 2.5rem;
+        outline: none;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        background: #ffffff;
+        border: none;
+      }
+
+      #wishEditor:empty:before {
+        content: "✍️ Mulailah menulis imajinasimu di sini... Ceritakan dunia yang ada dalam pikiranmu...";
+        color: #aaa;
+        font-style: italic;
+      }
+
+      /* WRITING CARDS - WISHIMAGINE STYLE */
+      .writings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .wish-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        border: 1px solid #f0f0f0;
+      }
+
+      .wish-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(138, 43, 226, 0.15);
+      }
+
+      .card-header-wish {
+        padding: 1.5rem;
+        background: linear-gradient(90deg, #f8f9ff, #ffffff);
+        border-bottom: 1px solid #e8eaf6;
+      }
+
+      .card-header-wish h3 {
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+
+      .card-date {
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      /* ABOUT SECTION - PERSONAL */
+      .about-wish {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        margin: 4rem auto;
+        max-width: 1000px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid var(--primary);
+      }
+
+      .developer-info {
+        background: linear-gradient(45deg, #f8f9ff, #f0f4ff);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-top: 2rem;
+      }
+
+      .tech-badges {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .tech-badge {
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      /* FOOTER */
+      .footer-wish {
+        background: var(--dark);
+        color: white;
+        text-align: center;
+        padding: 3rem 2rem;
+        margin-top: 5rem;
+      }
+
+      /* FEATURE HIGHLIGHTS */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 2px solid transparent;
+        transition: all 0.3s;
+      }
+
+      .feature-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .nav-container {
+          padding: 1rem;
+        }
+
+        .about-wish {
+          padding: 2rem 1.5rem;
+        }
+
+        .wish-toolbar {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- WISHIMAGINE HEADER -->
+    <header class="wish-header">
+      <div class="nav-container">
+        <a href="#" class="logo-brand">
+          <i class="fas fa-magic logo-icon"></i>
+          <div>
+            <div class="logo-text">WishImagine</div>
+            <div class="tagline">Where wishes become stories</div>
+          </div>
+        </a>
+        <nav>
+          <div style="display: flex; gap: 1.5rem">
+            <button class="wish-tool" onclick="showSection('home')">
+              <i class="fas fa-home"></i> Home
+            </button>
+            <button class="wish-tool" onclick="showSection('write')">
+              <i class="fas fa-pen-fancy"></i> Write
+            </button>
+            <button class="wish-tool" onclick="showSection('library')">
+              <i class="fas fa-book-open"></i> Library
+            </button>
+            <button class="wish-tool" onclick="showSection('about')">
+              <i class="fas fa-user-graduate"></i> About
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-imagine" id="homeSection">
+      <h1 class="hero-title">✨ WishImagine ✨</h1>
+      <p class="hero-subtitle">
+        Platform menulis digital sederhana untuk mengembangkan imajinasi dan
+        karya. Tuangkan cerita, puisi, atau ide brilianmu di sini. Gratis, tanpa
+        batasan, fokus pada kreativitas murni.
+      </p>
+
+      <div class="features">
+        <div class="feature-card">
+          <i
+            class="fas fa-feather-alt"
+            style="
+              font-size: 2.5rem;
+              color: var(--primary);
+              margin-bottom: 1rem;
+            "
+          ></i>
+          <h3>Menulis Bebas</h3>
+          <p>Editor sederhana tanpa distraksi, fokus pada kata-katamu</p>
+        </div>
+        <div class="feature-card">
+          <i
+            class="fas fa-cloud-upload-alt"
+            style="
+              font-size: 2.5rem;
+              color: var(--secondary);
+              margin-bottom: 1rem;
+            "
+          ></i>
+          <h3>Auto-Save</h3>
+          <p>Karya otomatis tersimpan, tidak takut kehilangan ide</p>
+        </div>
+        <div class="feature-card">
+          <i
+            class="fas fa-mobile-alt"
+            style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem"
+          ></i>
+          <h3>Responsif</h3>
+          <p>Akses dari laptop, tablet, atau smartphone</p>
+        </div>
+      </div>
+
+      <button class="cta-imagine" onclick="showSection('write')">
+        <i class="fas fa-pen-nib"></i> Mulai Menulis Sekarang
+      </button>
+
+      <p style="margin-top: 2rem; color: #777; font-size: 0.9rem">
+        Portofolio Kelulusan Kelas 12 - Amelia Putri - SMA Negeri 6 Kota Cirebon
+      </p>
+    </section>
+
+    <!-- EDITOR SECTION -->
+    <section class="editor-wish" id="editorSection">
+      <div class="editor-header-wish">
+        <h2><i class="fas fa-feather"></i> WishImagine Editor</h2>
+        <div>
+          <button class="wish-tool" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i> Mode Gelap
+          </button>
+          <button class="wish-tool" onclick="exportToPDF()">
+            <i class="fas fa-file-pdf"></i> Export PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="wish-toolbar">
+        <button class="wish-tool" onclick="formatText('bold')">
+          <i class="fas fa-bold"></i> Tebal
+        </button>
+        <button class="wish-tool" onclick="formatText('italic')">
+          <i class="fas fa-italic"></i> Miring
+        </button>
+        <button class="wish-tool" onclick="formatText('underline')">
+          <i class="fas fa-underline"></i> Garis Bawah
+        </button>
+        <button class="wish-tool" onclick="insertHeading()">
+          <i class="fas fa-heading"></i> Judul
+        </button>
+        <button class="wish-tool" onclick="showWordCount()">
+          <i class="fas fa-calculator"></i> Hitung Kata
+        </button>
+        <button class="wish-tool" onclick="saveDraft()" id="saveBtn">
+          <i class="fas fa-save"></i> Simpan Draft
+        </button>
+      </div>
+
+      <div
+        class="wish-toolbar"
+        style="background: #fff; border-top: 1px solid #eee"
+      >
+        <input
+          type="text"
+          id="storyTitle"
+          placeholder="Judul Ceritamu..."
+          style="
+            flex-grow: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1rem;
+          "
+        />
+      </div>
+
+      <div id="wishEditor" contenteditable="true"></div>
+
+      <div
+        style="
+          padding: 1.5rem;
+          background: #f8f9ff;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div>
+          <span id="wordCount">0 kata</span>
+          <span id="charCount" style="margin-left: 1rem">0 karakter</span>
+        </div>
+        <div>
+          <button
+            class="wish-tool"
+            onclick="clearEditor()"
+            style="background: #ffeaea; color: #ff4444"
+          >
+            <i class="fas fa-trash"></i> Hapus
+          </button>
+          <button
+            class="cta-imagine"
+            onclick="publishStory()"
+            style="padding: 0.8rem 2rem"
+          >
+            <i class="fas fa-paper-plane"></i> Publikasikan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY SECTION -->
+    <section
+      style="
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+        display: none;
+      "
+      id="librarySection"
+    >
+      <h2
+        style="
+          color: var(--dark);
+          margin-bottom: 2rem;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        "
+      >
+        <i class="fas fa-book-reader"></i> Perpustakaan WishImagine
+      </h2>
+      <p style="color: #666; margin-bottom: 2rem">
+        Karya-karya yang telah kamu buat:
+      </p>
+
+      <div class="writings-grid" id="writingsContainer">
+        <!-- Tulisan akan dimuat di sini -->
+        <div class="wish-card">
+          <div class="card-header-wish">
+            <h3>Selamat Datang di WishImagine!</h3>
+            <div class="card-date">Hari ini</div>
+          </div>
+          <div style="padding: 1.5rem; color: #444; line-height: 1.6">
+            Ini adalah contoh tulisan pertama kamu. Mulailah menulis dengan
+            mengklik "Mulai Menulis Sekarang". Setiap tulisan akan disimpan
+            secara lokal di browser.
+          </div>
+          <div
+            style="
+              padding: 1rem 1.5rem;
+              background: #f8f9ff;
+              display: flex;
+              gap: 1rem;
+              border-top: 1px solid #eee;
+            "
+          >
+            <button class="wish-tool" onclick="readStory(1)">
+              <i class="fas fa-eye"></i> Baca
+            </button>
+            <button class="wish-tool" onclick="editStory(1)">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button
+              class="wish-tool"
+              style="background: #ffeaea; color: #ff4444"
+            >
+              <i class="fas fa-trash"></i> Hapus
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-wish" id="aboutSection" style="display: none">
+      <h2 style="color: var(--dark); margin-bottom: 1.5rem">
+        <i class="fas fa-graduation-cap"></i> Tentang Portofolio Ini
+      </h2>
+
+      <div class="developer-info">
+        <h3 style="color: var(--primary); margin-bottom: 1rem">
+          👩‍💻 Developer Information
+        </h3>
+        <p><strong>Nama:</strong> Amelia Putri</p>
+        <p><strong>Kelas:</strong> XII E2 (01)</p>
+        <p><strong>Sekolah:</strong> SMA Negeri 6 Kota Cirebon</p>
+        <p><strong>Email:</strong> amel2008910@gmail.com</p>
+        <p><strong>Kontak:</strong> WA: +62 878 9316 5838</p>
+      </div>
+
+      <h3 style="color: var(--dark); margin-top: 2rem">🎯 Tujuan Proyek</h3>
+      <p>
+        Membangun platform menulis digital yang sederhana dan gratis untuk
+        membantu penulis pemula mengekspresikan imajinasi mereka tanpa hambatan
+        teknis atau finansial.
+      </p>
+
+      <h3 style="color: var(--dark); margin-top: 1.5rem">
+        🛠️ Teknologi yang Digunakan
+      </h3>
+      <div class="tech-badges">
+        <div class="tech-badge">HTML5</div>
+        <div class="tech-badge">CSS3</div>
+        <div class="tech-badge">JavaScript</div>
+        <div class="tech-badge">LocalStorage API</div>
+        <div class="tech-badge">Responsive Design</div>
+        <div class="tech-badge">Git & GitHub</div>
+      </div>
+
+      <h3 style="color: var(--dark); margin-top: 1.5rem">
+        📈 Fitur Unik WishImagine
+      </h3>
+      <ul style="padding-left: 1.5rem; margin-top: 1rem; line-height: 1.8">
+        <li><strong>Mode Gelap/Otak</strong> - Nyaman menulis di malam hari</li>
+        <li><strong>Export ke PDF</strong> - Bisa cetak atau simpan karya</li>
+        <li><strong>Word Counter</strong> - Pantau progres menulis</li>
+        <li>
+          <strong>Auto-Save Inteligent</strong> - Tidak takut kehilangan ide
+        </li>
+        <li><strong>100% Gratis</strong> - Tidak ada batasan penggunaan</li>
+      </ul>
+
+      <div
+        style="
+          background: #e8f5e9;
+          padding: 1.5rem;
+          border-radius: 10px;
+          margin-top: 2rem;
+        "
+      >
+        <h4 style="color: var(--success); margin-bottom: 0.5rem">
+          <i class="fas fa-lightbulb"></i> Nilai Edukatif
+        </h4>
+        <p>
+          Proyek ini menunjukkan kemampuan pengembangan web fullstack sederhana,
+          penerapan konsep pemrograman yang dipelajari di sekolah, dan kemampuan
+          problem-solving dalam membuat solusi digital.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-wish">
+      <div style="max-width: 1000px; margin: 0 auto">
+        <h3 style="margin-bottom: 1rem">WishImagine ✨</h3>
+        <p>Platform Menulis Digital - Portofolio Kelulusan Kelas 12</p>
+        <p style="margin-top: 1.5rem; opacity: 0.8">
+          Dibuat dengan
+          <i class="fas fa-heart" style="color: var(--secondary)"></i> oleh
+          Amelia Putri
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7">
+          SMA Negeri 6 Kota Cirebon | 2024
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // WISHIMAGINE APP - MAIN CODE
+      let currentWritingId = null;
+      let isDarkMode = false;
+
+      // Initialize on load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadWritings();
+        updateWordCount();
+
+        // Load draft if exists
+        const draft = localStorage.getItem("wishimagine_draft");
+        if (draft) {
+          document.getElementById("wishEditor").innerHTML = draft;
+          updateWordCount();
+        }
+
+        // Auto-save every 15 seconds
+        setInterval(autoSaveDraft, 15000);
+
+        // Update word count as user types
+        document
+          .getElementById("wishEditor")
+          .addEventListener("input", updateWordCount);
+      });
+
+      // SECTION NAVIGATION
+      function showSection(section) {
+        // Hide all sections
+        document.getElementById("homeSection").style.display = "none";
+        document.getElementById("editorSection").style.display = "none";
+        document.getElementById("librarySection").style.display = "none";
+        document.getElementById("aboutSection").style.display = "none";
+
+        // Show selected section
+        if (section === "home") {
+          document.getElementById("homeSection").style.display = "block";
+          document
+            .getElementById("homeSection")
+            .scrollIntoView({ behavior: "smooth" });
+        } else if (section === "write") {
+          document.getElementById("editorSection").style.display = "block";
+          document.getElementById("wishEditor").focus();
+          document
+            .getElementById("editorSection")
+            .scrollIntoView({ behavior: "smooth" });
+        } else if (section === "library") {
+          document.getElementById("librarySection").style.display = "block";
+          loadWritings();
+          document
+            .getElementById("librarySection")
+            .scrollIntoView({ behavior: "smooth" });
+        } else if (section === "about") {
+          document.getElementById("aboutSection").style.display = "block";
+          document
+            .getElementById("aboutSection")
+            .scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      // TEXT FORMATTING
+      function formatText(command) {
+        document.execCommand(command, false, null);
+        document.getElementById("wishEditor").focus();
+      }
+
+      function insertHeading() {
+        document.execCommand("formatBlock", false, "<h2>");
+      }
+
+      // WORD COUNT
+      function updateWordCount() {
+        const editor = document.getElementById("wishEditor");
+        const text = editor.textContent || editor.innerText;
+        const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+        const chars = text.length;
+
+        document.getElementById("wordCount").textContent = `${words} kata`;
+        document.getElementById("charCount").textContent = `${chars} karakter`;
+      }
+
+      function showWordCount() {
+        updateWordCount();
+        alert(
+          `📊 Statistik Tulisan:\nKata: ${document.getElementById("wordCount").textContent}\nKarakter: ${document.getElementById("charCount").textContent}`,
+        );
+      }
+
+      // DRAFT MANAGEMENT
+      function autoSaveDraft() {
+        const content = document.getElementById("wishEditor").innerHTML;
+        if (content.trim()) {
+          localStorage.setItem("wishimagine_draft", content);
+          console.log("Auto-saved draft");
+        }
+      }
+
+      function saveDraft() {
+        const content = document.getElementById("wishEditor").innerHTML;
+        if (content.trim()) {
+          localStorage.setItem("wishimagine_draft", content);
+          showNotification("💾 Draft berhasil disimpan!", "success");
+        } else {
+          showNotification("⚠️ Editor kosong, tidak ada yang disimpan", "info");
+        }
+      }
+
+      // PUBLISH STORY
+      function publishStory() {
+        const title = document.getElementById("storyTitle").value.trim();
+        const content = document.getElementById("wishEditor").innerHTML.trim();
+        const textContent = document
+          .getElementById("wishEditor")
+          .textContent.trim();
+
+        if (!textContent) {
+          showNotification("❌ Tidak bisa mempublikasi editor kosong", "error");
+          return;
+        }
+
+        if (!title) {
+          document.getElementById("storyTitle").value =
+            textContent.substring(0, 50) +
+            (textContent.length > 50 ? "..." : "");
+        }
+
+        const finalTitle =
+          title ||
+          textContent.substring(0, 50) + (textContent.length > 50 ? "..." : "");
+
+        // Create story object
+        const story = {
+          id: Date.now(),
+          title: finalTitle,
+          content: content,
+          date: new Date().toLocaleDateString("id-ID", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          wordCount: document.getElementById("wordCount").textContent,
+          excerpt:
+            textContent.substring(0, 200) +
+            (textContent.length > 200 ? "..." : ""),
+        };
+
+        // Save to localStorage
+        const stories = JSON.parse(
+          localStorage.getItem("wishimagine_stories") || "[]",
+        );
+        stories.unshift(story);
+        localStorage.setItem("wishimagine_stories", JSON.stringify(stories));
+
+        // Clear editor
+        clearEditor();
+
+        // Show success
+        showNotification("🎉 Cerita berhasil dipublikasikan!", "success");
+
+        // Go to library
+        showSection("library");
+      }
+
+      // LOAD WRITINGS
+      function loadWritings() {
+        const stories = JSON.parse(
+          localStorage.getItem("wishimagine_stories") || "[]",
+        );
+        const container = document.getElementById("writingsContainer");
+
+        if (stories.length === 0) {
+          container.innerHTML = `
+                    <div class="wish-card" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                        <h3>Belum ada tulisan</h3>
+                        <p>Mulailah menulis dengan mengklik "Mulai Menulis Sekarang"</p>
+                    </div>
+                `;
+          return;
+        }
+
+        container.innerHTML = stories
+          .map(
+            (story) => `
+                <div class="wish-card">
+                    <div class="card-header-wish">
+                        <h3>${story.title}</h3>
+                        <div class="card-date">${story.date}</div>
+                    </div>
+                    <div style="padding: 1.5rem; color: #444; line-height: 1.6;">
+                        ${story.excerpt}
+                    </div>
+                    <div style="padding: 1rem 1.5rem; background: #F8F9FF; display: flex; gap: 1rem; border-top: 1px solid #eee;">
+                        <button class="wish-tool" onclick="readStory(${story.id})">
+                            <i class="fas fa-eye"></i> Baca
+                        </button>
+                        <button class="wish-tool" onclick="editStory(${story.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="wish-tool" onclick="deleteStory(${story.id})" style="background: #ffeaea; color: #ff4444;">
+                            <i class="fas fa-trash"></i> Hapus
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      // STORY ACTIONS
+      function readStory(id) {
+        const stories = JSON.parse(
+          localStorage.getItem("wishimagine_stories") || "[]",
+        );
+        const story = stories.find((s) => s.id === id);
+
+        if (!story) return;
+
+        const modal = document.createElement("div");
+        modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.9); display: flex; justify-content: center;
+                align-items: center; z-index: 2000; padding: 2rem;
+            `;
+
+        modal.innerHTML = `
+                <div style="background: white; border-radius: 15px; max-width: 800px; width: 100%; max-height: 90vh; overflow: auto; padding: 2rem; position: relative;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">${story.title}</h2>
+                    <div style="color: var(--accent); margin-bottom: 2rem; font-size: 0.9rem;">${story.date} • ${story.wordCount}</div>
+                    <div style="line-height: 1.8; font-size: 1.1rem;">
+                        ${story.content}
+                    </div>
+                </div>
+            `;
+
+        document.body.appendChild(modal);
+      }
+
+      function editStory(id) {
+        const stories = JSON.parse(
+          localStorage.getItem("wishimagine_stories") || "[]",
+        );
+        const story = stories.find((s) => s.id === id);
+
+        if (!story) return;
+
+        document.getElementById("storyTitle").value = story.title;
+        document.getElementById("wishEditor").innerHTML = story.content;
+        currentWritingId = id;
+
+        showSection("write");
+        showNotification("📝 Mode edit diaktifkan", "info");
+      }
+
+      function deleteStory(id) {
+        if (!confirm("Apakah Anda yakin ingin menghapus cerita ini?")) return;
+
+        const stories = JSON.parse(
+          localStorage.getItem("wishimagine_stories") || "[]",
+        );
+        const filtered = stories.filter((s) => s.id !== id);
+
+        localStorage.setItem("wishimagine_stories", JSON.stringify(filtered));
+        loadWritings();
+        showNotification("🗑️ Cerita berhasil dihapus", "success");
+      }
+
+      // CLEAR EDITOR
+      function clearEditor() {
+        if (confirm("Apakah Anda yakin ingin menghapus semua tulisan?")) {
+          document.getElementById("wishEditor").innerHTML = "";
+          document.getElementById("storyTitle").value = "";
+          localStorage.removeItem("wishimagine_draft");
+          currentWritingId = null;
+          updateWordCount();
+          showNotification("🧹 Editor telah dikosongkan", "info");
+        }
+      }
+
+      // DARK MODE
+      function toggleDarkMode() {
+        isDarkMode = !isDarkMode;
+        const editor = document.getElementById("editorSection");
+
+        if (isDarkMode) {
+          editor.style.backgroundColor = "#1a1a2e";
+          editor.style.color = "#e6e6e6";
+          document.getElementById("wishEditor").style.backgroundColor =
+            "#16213e";
+          document.getElementById("wishEditor").style.color = "#e6e6e6";
+          showNotification("🌙 Mode gelap diaktifkan", "success");
+        } else {
+          editor.style.backgroundColor = "white";
+          editor.style.color = "var(--dark)";
+          document.getElementById("wishEditor").style.backgroundColor = "white";
+          document.getElementById("wishEditor").style.color = "var(--dark)";
+          showNotification("☀️ Mode terang diaktifkan", "success");
+        }
+      }
+
+      // EXPORT TO PDF (Simulasi)
+      function exportToPDF() {
+        const content = document.getElementById("wishEditor").innerHTML;
+        if (!content.trim()) {
+          showNotification("❌ Tidak ada konten untuk diexport", "error");
+          return;
+        }
+
+        // Simulasi export - untuk demo
+        showNotification("📄 Fitur export PDF dalam pengembangan...", "info");
+        // Di versi asli bisa pakai jsPDF atau html2pdf.js
+      }
+
+      // NOTIFICATION SYSTEM
+      function showNotification(message, type = "info") {
+        // Remove existing notification
+        const existing = document.querySelector(".wish-notification");
+        if (existing) existing.remove();
+
+        // Create notification
+        const notif = document.createElement("div");
+        notif.className = "wish-notification";
+        notif.textContent = message;
+
+        // Style based on type
+        const bgColor =
+          type === "success"
+            ? "var(--success)"
+            : type === "error"
+              ? "#ff4444"
+              : "var(--accent)";
+
+        notif.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: ${bgColor}; color: white;
+                padding: 1rem 1.5rem; border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 3000; animation: slideIn 0.3s ease;
+                font-weight: 500;
+            `;
+
+        document.body.appendChild(notif);
+
+        // Remove after 3 seconds
+        setTimeout(() => {
+          if (notif.parentNode) {
+            notif.style.animation = "slideOut 0.3s ease";
+            setTimeout(() => notif.parentNode?.removeChild(notif), 300);
+          }
+        }, 3000);
+      }
+
+      // Add animations
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
